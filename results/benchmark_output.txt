@@ -1,0 +1,31 @@
+Data-locality optimization prototype
+Python 3.13.18 | NumPy 2.5.3 | Linux x86_64 | CPUs: 2
+
+Experiment 1: summing N floats stored in different containers
+         N  linked(shuf)  linked(seq)      list     numpy   speedup
+     10000        0.19ms       0.18ms    0.11ms   0.002ms       90x
+    100000        4.39ms       1.85ms    1.11ms   0.018ms      242x
+   1000000       55.01ms      19.50ms   11.75ms   0.282ms      195x
+
+Experiment 2: one particle update step (AoS objects vs. SoA arrays)
+         N         AoS        SoA   speedup
+     10000      1.33ms    0.024ms       56x
+    100000     12.87ms    0.365ms       35x
+   1000000    127.67ms    6.678ms       19x
+
+Experiment 3a: n x n matrix, same data, different traversal order
+     n     MB   row-wise   col-wise  col fixed  col/row
+   256      0     0.11ms     0.15ms     0.07ms     1.4x
+  1024      8     0.74ms     5.50ms     0.56ms     7.4x
+  2048     32     2.22ms    25.62ms     1.68ms    11.5x
+  4096    128     9.97ms   129.49ms     8.53ms    13.0x
+
+Experiment 3b: reading an array in sequential vs. random order
+         N     MB  sequential     random  slowdown
+     16384    0.1      0.01ms     0.01ms      1.1x
+    262144    2.0      0.54ms     1.09ms      2.0x
+   4194304   32.0      6.76ms    20.99ms      3.1x
+  16777216  128.0     35.48ms    94.68ms      2.7x
+
+Saved 38 timings to /home/claude/hpc-data-locality/results/results.csv
+Make the charts with:  python3 benchmarks/make_charts.py

@@ -1,0 +1,12 @@
+test_gather_order_does_not_change_sum (test_locality.TestAccess.test_gather_order_does_not_change_sum) ... ok
+test_row_and_column_sums (test_locality.TestAccess.test_row_and_column_sums) ... ok
+test_all_containers_give_same_sum (test_locality.TestContainers.test_all_containers_give_same_sum) ... ok
+test_empty_list (test_locality.TestContainers.test_empty_list) ... ok
+test_linked_list_keeps_every_node (test_locality.TestContainers.test_linked_list_keeps_every_node) ... ok
+test_aos_and_soa_match_after_several_steps (test_locality.TestParticles.test_aos_and_soa_match_after_several_steps) ... ok
+test_soa_fields_are_contiguous (test_locality.TestParticles.test_soa_fields_are_contiguous) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.016s
+
+OK
